@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TicketAdmin</div>
+    <div class="actions">
+      <input id="search" placeholder="Tìm kiếm..." />
+      <button id="btn-logout">Đăng xuất</button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <nav>
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="users.html">Users</a>
+      <a href="buses.html">Buses</a>
+      <a href="trips.html">Trips</a>
+      <a href="routes.html">Routes</a>
+      <a href="bookings.html">Bookings</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="payments.html">Payments</a>
+      <a href="feedbacks.html">Feedbacks</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <h1>Dashboard</h1>
+    <section class="cards" id="summary"></section>
+
+    <section class="panel">
+      <h2>Recent Trips</h2>
+      <div class="table-wrap">
+        <table id="recent-trips"><thead><tr><th>ID</th><th>Bus</th><th>Route</th><th>Departure</th><th>Price</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

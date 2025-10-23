@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Feedbacks - Admin</title><link rel="stylesheet" href="css/admin.css"></head>
+<body>
+  
+  <header class="topbar"><div class="brand">TicketAdmin</div><div class="actions"><button onclick="location.href='index.html'">Back</button></div></header>
+  <aside class="sidebar"><nav>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html" >Users</a>
+    <a href="buses.html" >Buses</a>
+    <a href="trips.html" >Trips</a>
+    <a href="routes.html" >Routes</a>
+    <a href="bookings.html" >Bookings</a>
+    <a href="tickets.html" >Tickets</a>
+    <a href="payments.html" >Payments</a>
+    <a href="feedbacks.html" class='active'>Feedbacks</a>
+  </nav></aside>
+  <main class="main">
+    <h1>Feedbacks</h1>
+    <div class="panel">
+      <div class="panel-header">
+        <button class="add-btn" onclick="addNewItem('feedbacks')">Add New Feedback</button>
+        <input id="filter" placeholder="Filter..." />
+      </div>
+      <div class="table-wrap">
+        <table id="feedbacks-table"><thead><tr><th>ID</th><th>FeedbackId</th><th>UserId</th><th>TripId</th><th>Rating</th><th>Comment</th><th>CreatedAt</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </main>
+<script src="js/admin.js"></script>
+</body>
+<!-- Thêm CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<script>
+function addNewItem(type) {
+  if (type === 'feedbacks') {
+    const form = document.createElement('div');
+    form.className = 'modal';
+    form.innerHTML = `
+      <div class="modal-content">
+        <h2>Thêm Feedback mới</h2>
+        <label>Feedback ID</label><input id="fid" type="text" />
+        <label>User ID</label><input id="uid" type="text" />
+        <label>Trip ID</label><input id="tid" type="text" />
+        <label>Rating</label><input id="rating" type="number" min="1" max="5" />
+        <label>Comment</label>
+        <textarea id="comment"></textarea>
+        <div style="margin-top:10px;">
+          <button onclick="saveFeedback()">Lưu</button>
+          <button onclick='document.body.removeChild(document.querySelector(".modal"))'>Hủy</button>
+        </div>
+      </div>`;
+    document.body.appendChild(form);
+    CKEDITOR.replace("comment"); // Kích hoạt editor
+  }
+}
+
+function saveFeedback() {
+  const data = {
+    feedbackId: document.getElementById('fid').value,
+    userId: document.getElementById('uid').value,
+    tripId: document.getElementById('tid').value,
+    rating: document.getElementById('rating').value,
+    comment: CKEDITOR.instances.comment.getData() // Lấy nội dung editor
+  };
+
+  fetch("http://localhost:5000/api/feedbacks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+    .then((res) => res.json())
+    .then(() => {
+      alert("Đã thêm feedback mới!");
+      location.reload();
+    })
+    .catch((err) => alert("Lỗi: " + err.message));
+}
+</script>
+</html>

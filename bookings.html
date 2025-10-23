@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Bookings - Admin</title><link rel="stylesheet" href="css/admin.css"></head>
+<body>
+  <header class="topbar"><div class="brand">TicketAdmin</div><div class="actions"><button onclick="location.href='index.html'">Back</button></div></header>
+  <aside class="sidebar"><nav>
+    <a href="index.html">Dashboard</a>
+    <a href="users.html" >Users</a>
+    <a href="buses.html" >Buses</a>
+    <a href="trips.html" >Trips</a>
+    <a href="routes.html" >Routes</a>
+    <a href="bookings.html" class='active'>Bookings</a>
+    <a href="tickets.html" >Tickets</a>
+    <a href="payments.html" >Payments</a>
+    <a href="feedbacks.html" >Feedbacks</a>
+  </nav></aside>
+  <main class="main">
+    <h1>Bookings</h1>
+    <div class="panel">
+      <div class="panel-header">
+        <button id="btn-add">Add Booking</button>
+        <input id="filter" placeholder="Filter..." />
+      </div>
+      <div class="table-wrap">
+        <table id="bookings-table"><thead><tr><th>ID</th><th>TripId</th><th>Name</th><th>Phone</th><th>Seats</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </main>
+<script src="js/admin.js"></script>
+</body>
+</html>

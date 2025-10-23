@@ -1,0 +1,231 @@
+/* Modern Blue Admin CSS */
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#0b2545;
+  --muted:#6b7280;
+  --primary:#0ea5e9;
+  --accent:#0369a1;
+  --glass: rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;display:flex}
+.topbar{position:fixed;left:260px;right:0;top:0;height:64px;background:linear-gradient(90deg,var(--card),#f8fbff);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #e6eef7;z-index:10}
+.topbar .brand{font-weight:700;color:var(--accent);font-size:18px}
+.topbar .actions{display:flex;gap:10px;align-items:center}
+.topbar input{padding:8px 10px;border-radius:8px;border:1px solid #e6eef7}
+.topbar button{background:var(--primary);border:none;color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+.sidebar{width:260px;background:linear-gradient(180deg,#ffffff,#f7fbff);height:100vh;padding-top:20px;position:fixed;left:0;top:0;border-right:1px solid #e6eef7}
+.sidebar nav{display:flex;flex-direction:column;gap:6px;padding:8px}
+.sidebar a{padding:12px 16px;text-decoration:none;color:var(--muted);border-radius:8px;margin:4px;display:block}
+.sidebar a.active, .sidebar a:hover{background:var(--primary);color:white;box-shadow:0 8px 20px rgba(3,105,161,0.08)}
+
+.main{margin-left:260px;padding:100px 32px 40px;width:100%}
+h1{margin:0 0 18px;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
+.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 30px rgba(11,37,69,0.04)}
+.card h3{margin:0;font-size:13px;color:var(--muted)}
+.card .value{font-weight:700;font-size:20px;margin-top:8px;color:var(--accent)}
+
+.panel{background:transparent}
+.panel .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.table-wrap{background:var(--card);border-radius:10px;padding:8px;box-shadow:0 8px 30px rgba(11,37,69,0.04)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f2f6fa;color:var(--text)}
+button{background:var(--primary);border:none;color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid #e6eef7}
+small.muted{color:var(--muted);font-size:12px}
+
+/* Loading and Error States */
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.error {
+  text-align: center;
+  padding: 20px;
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: var(--card);
+  margin: 5% auto;
+  padding: 0;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e6eef7;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--accent);
+}
+
+.close {
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid #e6eef7;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e6eef7;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+/* Button Styles */
+button.danger {
+  background: #dc2626;
+  color: white;
+}
+
+button.danger:hover {
+  background: #b91c1c;
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+}
+
+button.primary:hover {
+  background: var(--accent);
+}
+
+/* Add Button */
+.add-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.add-btn:hover {
+  background: var(--accent);
+}
+
+@media (max-width:900px){
+  .sidebar{display:none}
+  .topbar{left:0}
+  .main{margin-left:0;padding-top:84px}
+}
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 10000;
+}
+.modal-content {
+  background: white;
+  /* use flex layout so header/body/footer behave nicely */
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 10px;
+  width: 520px;
+  max-width: 95%;
+  max-height: calc(100vh - 120px);
+  overflow: hidden; /* contain scrolling inside body */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+.modal-body {
+  padding: 20px;
+  overflow: auto;
+  /* allow body to shrink properly when flexing */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.modal-header, .modal-footer {
+  padding: 16px 20px;
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #e6eef7;
+  background: #fff;
+  /* keep footer visible at bottom of modal */
+  flex-shrink: 0;
+}
+.modal-content input, .modal-content textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
